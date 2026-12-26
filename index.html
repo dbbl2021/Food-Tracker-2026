@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Personal food and GI symptom tracker">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Food & GI Tracker</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">PERSONAL HEALTH JOURNAL</div>
+      <h1>Food & GI Tracker</h1>
+    </div>
+    <span class="status-dot" id="connection-status" title="Connection status"></span>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-screen="meal-screen">＋ <span>Enter a meal</span></button>
+    <button class="tab" data-screen="symptom-screen">◉ <span>Symptoms</span></button>
+    <button class="tab" data-screen="recent-screen">≡ <span>Recent logs</span></button>
+  </nav>
+
+  <main>
+    <section id="meal-screen" class="screen active">
+      <div class="section-heading">
+        <div><p class="eyebrow">FOOD JOURNAL</p><h2>Enter a meal</h2></div>
+        <p class="subtle">Add each item, then save the meal.</p>
+      </div>
+
+      <form id="food-form" class="panel">
+        <label for="food-name">Food or drink</label>
+        <div class="food-entry">
+          <input id="food-name" name="food" type="text" placeholder="e.g. scrambled eggs" autocomplete="off" list="food-suggestions" required>
+          <datalist id="food-suggestions"></datalist>
+          <button type="submit" class="button secondary add-button">Add item</button>
+        </div>
+        <div class="two-fields">
+          <div>
+            <label for="gluten-level">Gluten</label>
+            <select id="gluten-level"><option>Trace</option><option>Some</option><option>Most</option></select>
+          </div>
+          <div>
+            <label for="lactose-level">Lactose</label>
+            <select id="lactose-level"><option>Trace</option><option>Some</option><option>Most</option></select>
+          </div>
+        </div>
+      </form>
+
+      <div class="list-heading"><h3>Meal items</h3><span id="item-count" class="count">0 items</span></div>
+      <div id="meal-items" class="panel empty-state">Your meal is empty. Add your first food above.</div>
+      <div class="meal-footer">
+        <button id="log-meal" class="button primary" disabled>Log meal</button>
+        <button id="clear-meal" class="button text-button" disabled>Clear</button>
+      </div>
+      <p id="meal-message" class="message" role="status"></p>
+    </section>
+
+    <section id="symptom-screen" class="screen">
+      <div class="section-heading">
+        <div><p class="eyebrow">SYMPTOM JOURNAL</p><h2>Log a symptom</h2></div>
+        <p class="subtle">Record what you're experiencing.</p>
+      </div>
+      <form id="symptom-form" class="panel">
+        <label>Symptom type</label>
+        <div class="symptom-options">
+          <label class="symptom-choice"><input type="radio" name="symptom" value="G" checked><span class="choice-letter">G</span><span class="choice-caption">G</span></label>
+          <label class="symptom-choice"><input type="radio" name="symptom" value="D"><span class="choice-letter">D</span><span class="choice-caption">D</span></label>
+          <label class="symptom-choice"><input type="radio" name="symptom" value="C"><span class="choice-letter">C</span><span class="choice-caption">C</span></label>
+        </div>
+        <p class="hint">Use your own shorthand for G, D, and C consistently.</p>
+        <label for="intensity">Intensity <strong id="intensity-value">3</strong> / 5</label>
+        <input id="intensity" type="range" min="1" max="5" value="3" step="1">
+        <div class="range-labels"><span>1 · Mild</span><span>5 · Severe</span></div>
+        <button class="button primary full-width" type="submit">Log symptom</button>
+      </form>
+      <p id="symptom-message" class="message" role="status"></p>
+    </section>
+
+    <section id="recent-screen" class="screen">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR JOURNAL</p><h2>Recent logs</h2></div>
+        <button id="refresh-logs" class="button secondary small-button">Refresh</button>
+      </div>
+      <p class="subtle recent-intro">Meals and symptoms, newest first.</p>
+      <div id="recent-list" class="recent-list"><div class="panel empty-state">Loading your logs…</div></div>
+      <p id="recent-message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer><span>Private personal tracker</span><span id="last-sync">Not synced yet</span></footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
